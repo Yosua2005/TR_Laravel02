@@ -4,6 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 return new class extends Migration
 {
@@ -27,7 +28,8 @@ return new class extends Migration
         DB::table('users')->insert([
             'name' => 'admin1',
             'email' => 'admin@gmail.com',
-            'password' => '$2y$12$ogrNM4AtpkFTPE1zvXXXwveQwm63wEr3Br/o5HQCEToiLd8uBpNOXy'
+            'password' => Hash::make('123123123'),
+
         ]);
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
